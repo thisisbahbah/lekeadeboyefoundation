@@ -143,7 +143,7 @@ export default function ContactPage() {
                       </div>
                       <div>
                         <p className="font-semibold text-white text-sm">Email</p>
-                        <a href="mailto:info@lekeadeboyefoundation.org" className="text-white/60 text-sm mt-1 block hover:text-white transition-colors">info@lekeadeboyefoundation.org</a>
+                        <a href="mailto:hellolafoundation@gmail.com" className="text-white/60 text-sm mt-1 block hover:text-white transition-colors">hellolafoundation@gmail.com</a>
                       </div>
                     </div>
                     <div className="flex gap-4">

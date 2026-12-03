@@ -138,7 +138,7 @@ export default function GetInvolvedPage() {
               </div>
               <p className="mt-6 text-white/50 text-sm">
                 After making a transfer, please send proof of payment to{' '}
-                <a href="mailto:info@lekeadeboyefoundation.org" className="underline text-white/70">info@lekeadeboyefoundation.org</a>{' '}
+                <a href="mailto:hellolafoundation@gmail.com" className="underline text-white/70">hellolafoundation@gmail.com</a>{' '}
                 with your name, amount, and purpose.
               </p>
             </div>
