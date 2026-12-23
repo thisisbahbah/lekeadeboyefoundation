@@ -14,6 +14,9 @@ const config = defineConfig({
       prerender: {
         enabled: true,
         crawlLinks: false,
+        // One at a time: parallel requests intermittently failed with ECONNRESET.
+        // Do not use retryCount here: in this version a retried page is skipped.
+        concurrency: 1,
       },
       pages: [
         { path: '/' },
