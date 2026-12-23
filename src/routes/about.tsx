@@ -1,74 +1,37 @@
 import { createFileRoute } from '@tanstack/react-router'
-import { useState, useEffect, useRef } from 'react'
-import Header from '@/components/Header'
-import Footer from '@/components/Footer'
+import { PageHero, Reveal, SectionLabel } from '@/components/ui'
+import { EMAIL } from '@/data/site'
+import { seo } from '@/lib/seo'
 
 export const Route = createFileRoute('/about')({
+  head: () => seo({
+    title: 'Our Story | Leke Adeboye Foundation',
+    description: 'How a 2021 food outreach in Mushin, Lagos became the Leke Adeboye Foundation: our vision, mission, founder, and journey.',
+    path: '/about',
+  }),
   component: AboutPage,
 })
 
-function useReveal() {
-  const ref = useRef<HTMLDivElement>(null)
-  const [visible, setVisible] = useState(false)
-  useEffect(() => {
-    const el = ref.current
-    if (!el) return
-    const obs = new IntersectionObserver(([e]) => { if (e.isIntersecting) { setVisible(true); obs.disconnect() } }, { threshold: 0.1 })
-    obs.observe(el)
-    return () => obs.disconnect()
-  }, [])
-  return { ref, visible }
-}
-
-function Reveal({ children, className = '' }: { children: React.ReactNode; className?: string }) {
-  const { ref, visible } = useReveal()
-  return <div ref={ref} className={`reveal ${visible ? 'visible' : ''} ${className}`}>{children}</div>
-}
-
-function SLabel({ children }: { children: React.ReactNode }) {
-  return (
-    <div className="flex items-center gap-3 mb-4">
-      <div className="w-12 h-0.5" style={{ background: 'var(--laf-gold)' }} />
-      <span className="font-sc text-xs tracking-widest uppercase" style={{ color: 'var(--laf-gold)' }}>{children}</span>
-    </div>
-  )
-}
-
 const timeline = [
-  { year: '2021', milestone: 'Foundation of grassroots outreach initiative in Mushin, Lagos. Small team. Big conviction.' },
-  { year: '2022', milestone: 'First major food drive — over 5,000 families fed across Mushin and Amuwo Odofin.' },
+  { year: '2021', milestone: 'Grassroots outreach begins in Mushin, Lagos. Small team. Big conviction.' },
+  { year: '2022', milestone: 'First major food drive, with over 5,000 families fed across Mushin and Amuwo Odofin.' },
   { year: '2023', milestone: 'Leke Adeboye Initiative (LAI) officially registered. Health outreach programmes launched.' },
   { year: '2024', milestone: 'Expanded to education and health pillars. JAMB scholarship programme launched. Blood donation drives begin.' },
   { year: '2025', milestone: 'Rebranded to Leke Adeboye Foundation (LAF). Youth Development Centre announced. 40,000+ lives reached.' },
-  { year: '2026', milestone: 'RCCG Maternity Centre Renovation begins. ₦948M capital campaign launched. Kingsmen and Kingsladies Conference.' },
+  { year: '2026', milestone: 'Youth Development Centre capital campaign launched. Renovated RCCG Maternity Centre commissioned on 3 May. Kingsmen and Kingsladies Conference held in July.' },
 ]
 
-export default function AboutPage() {
+function AboutPage() {
   return (
-    <div style={{ background: 'var(--laf-white)' }}>
-      <Header />
+    <>
 
-      {/* PAGE HERO */}
-      <section className="relative pt-32 pb-20 flex items-center" style={{ background: 'var(--laf-navy)', minHeight: '360px' }}>
-        <div className="absolute inset-0 opacity-10">
-          <img src="/assets/lightup-02.jpeg" alt="" className="w-full h-full object-cover" />
-        </div>
-        <div className="absolute inset-0" style={{ background: 'linear-gradient(135deg, rgba(10,25,41,0.98) 0%, rgba(10,25,41,0.88) 100%)' }} />
-        <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <p className="text-sm mb-3" style={{ color: 'rgba(255,255,255,0.4)' }}>
-            <a href="/" className="hover:text-white/70 transition-colors">Home</a>
-            <span className="mx-2">/</span>
-            <span style={{ color: 'var(--laf-gold)' }}>About</span>
-          </p>
-          <h1 className="font-display text-5xl sm:text-6xl lg:text-7xl font-semibold text-white">Our Story</h1>
-        </div>
-      </section>
+      <PageHero crumb="About" title="Our Story" img="/assets/lightup-02.webp" position="50% 30%" />
 
       {/* ORIGIN STORY */}
       <section className="py-20 lg:py-28" style={{ background: 'var(--laf-cream)' }}>
         <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
           <Reveal>
-            <SLabel>The Beginning</SLabel>
+            <SectionLabel>The Beginning</SectionLabel>
             <h2 className="font-display text-4xl lg:text-5xl font-semibold mb-10" style={{ color: 'var(--laf-navy)' }}>
               Every life matters. Every community deserves hope.
             </h2>
@@ -98,11 +61,7 @@ export default function AboutPage() {
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <Reveal>
             <div className="text-center mb-14">
-              <div className="flex items-center justify-center gap-3 mb-4">
-                <div className="w-12 h-0.5" style={{ background: 'var(--laf-gold)' }} />
-                <span className="font-sc text-xs tracking-widest" style={{ color: 'var(--laf-gold)' }}>WHO WE ARE</span>
-                <div className="w-12 h-0.5" style={{ background: 'var(--laf-gold)' }} />
-              </div>
+              <SectionLabel center>Who We Are</SectionLabel>
               <h2 className="font-display text-4xl font-semibold" style={{ color: 'var(--laf-navy)' }}>Vision & Mission</h2>
             </div>
           </Reveal>
@@ -130,8 +89,7 @@ export default function AboutPage() {
                   <div className="w-14 h-14 rounded-xl flex items-center justify-center mb-6" style={{ background: 'rgba(197,160,40,0.12)', color: 'var(--laf-gold)' }}>
                     {item.icon}
                   </div>
-                  <span className="font-sc text-xs tracking-widest mb-3 block" style={{ color: 'var(--laf-gold)' }}>{item.label}</span>
-                  <h3 className="font-display text-2xl font-semibold mb-4" style={{ color: 'var(--laf-navy)' }}>{item.title}</h3>
+                                    <h3 className="font-display text-2xl font-semibold mb-4" style={{ color: 'var(--laf-navy)' }}>{item.title}</h3>
                   <p className="leading-relaxed" style={{ color: 'var(--laf-text)' }}>{item.text}</p>
                 </div>
               </Reveal>
@@ -148,7 +106,7 @@ export default function AboutPage() {
               <div className="text-center lg:text-left">
                 <div className="inline-block mb-8">
                   <div className="w-56 h-56 lg:w-72 lg:h-72 rounded-full overflow-hidden border-4 mx-auto lg:mx-0" style={{ borderColor: 'var(--laf-gold)' }}>
-                    <img src="/assets/founder.jpeg" alt="Oluwagbemileke Adeboye, Founder" className="w-full h-full object-cover object-top" loading="lazy" />
+                    <img src="/assets/founder.webp" alt="Oluwagbemileke Adeboye, Founder" className="w-full h-full object-cover object-top" loading="lazy" />
                   </div>
                 </div>
                 <h3 className="font-display text-3xl font-semibold text-white mb-1">Oluwagbemileke Adeboye</h3>
@@ -156,11 +114,8 @@ export default function AboutPage() {
               </div>
             </Reveal>
             <Reveal>
-              <div className="flex items-center gap-3 mb-6">
-                <div className="w-12 h-0.5" style={{ background: 'var(--laf-gold)' }} />
-                <span className="font-sc text-xs tracking-widest" style={{ color: 'var(--laf-gold)' }}>FOUNDER'S NOTE</span>
-              </div>
-              <div className="space-y-6 text-white/75 leading-relaxed text-base lg:text-lg">
+              <SectionLabel dark>Founder's Note</SectionLabel>
+              <div className="space-y-6 text-white/85 leading-relaxed text-base lg:text-lg">
                 <p>
                   When we began in 2021, it was never about building an organisation. It was about responding to people in need, one meal, one prayer, one family at a time. What started quietly in Mushin has since grown into a movement of compassion, service, and hope reaching thousands of lives across communities.
                 </p>
@@ -180,7 +135,7 @@ export default function AboutPage() {
               </div>
               <div className="mt-8 pt-8 border-t" style={{ borderColor: 'rgba(197,160,40,0.2)' }}>
                 <p className="font-display text-xl italic" style={{ color: 'var(--laf-gold)' }}>Oluwagbemileke Adeboye</p>
-                <p className="text-sm mt-1 text-white/50">Founder, Leke Adeboye Foundation</p>
+                <p className="text-sm mt-1 text-white/75">Founder, Leke Adeboye Foundation</p>
               </div>
             </Reveal>
           </div>
@@ -192,11 +147,7 @@ export default function AboutPage() {
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <Reveal>
             <div className="text-center mb-16">
-              <div className="flex items-center justify-center gap-3 mb-4">
-                <div className="w-12 h-0.5" style={{ background: 'var(--laf-gold)' }} />
-                <span className="font-sc text-xs tracking-widest" style={{ color: 'var(--laf-gold)' }}>OUR JOURNEY</span>
-                <div className="w-12 h-0.5" style={{ background: 'var(--laf-gold)' }} />
-              </div>
+              <SectionLabel center>Our Journey</SectionLabel>
               <h2 className="font-display text-4xl font-semibold" style={{ color: 'var(--laf-navy)' }}>Five Years of Growing Impact</h2>
             </div>
           </Reveal>
@@ -211,11 +162,11 @@ export default function AboutPage() {
                     <div className="absolute left-8 lg:left-1/2 w-4 h-4 rounded-full border-2 -translate-x-1/2 mt-1.5 z-10" style={{ background: 'var(--laf-gold)', borderColor: 'var(--laf-cream)' }} />
                     {/* Year */}
                     <div className={`hidden lg:flex w-1/2 ${i % 2 === 0 ? 'justify-end pr-12' : 'justify-start pl-12'} items-start`}>
-                      <span className="font-display text-4xl font-bold" style={{ color: 'var(--laf-gold)', opacity: 0.5 }}>{item.year}</span>
+                      <span className="font-display text-4xl font-bold" style={{ color: 'var(--laf-gold-deep)' }}>{item.year}</span>
                     </div>
                     {/* Content */}
                     <div className={`pl-16 lg:pl-0 w-full lg:w-1/2 ${i % 2 === 0 ? 'lg:pl-12' : 'lg:pr-12'}`}>
-                      <span className="lg:hidden font-display text-3xl font-bold block mb-2" style={{ color: 'var(--laf-gold)', opacity: 0.6 }}>{item.year}</span>
+                      <span className="lg:hidden font-display text-3xl font-bold block mb-2" style={{ color: 'var(--laf-gold-deep)' }}>{item.year}</span>
                       <div className="rounded-xl p-6" style={{ background: 'var(--laf-white)', border: '1px solid var(--laf-border)' }}>
                         <p className="text-base leading-relaxed" style={{ color: 'var(--laf-text)' }}>{item.milestone}</p>
                       </div>
@@ -233,24 +184,15 @@ export default function AboutPage() {
         <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
           <Reveal>
             <h2 className="font-display text-3xl font-semibold text-white mb-4">Foundation Resources</h2>
-            <p className="text-white/60 mb-10">Download our impact reports and foundation brochure.</p>
-            <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 max-w-lg mx-auto">
-              {[
-                { label: 'Download 2025 Impact Report', ext: 'PDF', primary: true },
-                { label: 'Download Foundation Brochure', ext: 'PDF', primary: false },
-              ].map((btn) => (
-                <button key={btn.label} className="flex items-center justify-center gap-3 px-6 py-4 rounded-xl font-semibold text-sm transition-all hover:opacity-90"
-                  style={btn.primary ? { background: 'var(--laf-gold)', color: 'var(--laf-navy)' } : { border: '2px solid rgba(255,255,255,0.3)', color: 'white' }}>
-                  <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M12 10v6m0 0l-3-3m3 3l3-3m2 8H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" /></svg>
-                  {btn.label}
-                </button>
-              ))}
+            <p className="text-white/80 mb-8">Ask for a copy and we will email it to you.</p>
+            <div className="flex flex-col sm:flex-row justify-center gap-4">
+              <a href={`mailto:${EMAIL}?subject=${encodeURIComponent('Request for the 2025 impact report')}`} className="btn btn-gold">Request the 2025 impact report</a>
+              <a href={`mailto:${EMAIL}?subject=${encodeURIComponent('Request for the foundation brochure')}`} className="btn btn-outline">Request the brochure</a>
             </div>
           </Reveal>
         </div>
       </section>
 
-      <Footer />
-    </div>
+    </>
   )
 }
